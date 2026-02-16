@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fill & Chill - Queency’s Ice Cream</title>
+<style>
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #111;
+
+  /* Full-page background image */
+  background-image: url('QCYbg.jpg');
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: contain;   /* ensures full image visible */
+  background-color: #ffe6eb; /* very soft pink behind image */
+  background-attachment: fixed;
+}
+
+/* ===================== HEADER ===================== */
+header {
+  background: transparent; /* remove previous colored background */
+  color: #111;             /* black text */
+  padding: 30px 20px;
+  text-align: center;
+}
+header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  animation: float 2s infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+header p {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  color: #111; /* black tagline */
+}
+
+/* ===================== NAV ===================== */
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  background: transparent; /* removed pink background */
+  gap: 15px;
+  padding: 10px;
+}
+nav button {
+  background: #ff6666;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 15px;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 4px 12px rgba(255,0,0,0.3);
+}
+nav button:hover { background: #ff1a1a; }
+
+/* ===================== SECTIONS ===================== */
+section {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 10px 20px;
+}
+section h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #ff4d4d;
+}
+
+.flavors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+.flavor-card {
+  background: rgba(255, 230, 235, 0.6);
+  padding: 10px;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  
+  /* Glow effect */
+  box-shadow: 0 0 10px rgba(255, 80, 120, 0.5),
+              0 0 20px rgba(255, 80, 120, 0.35);
+}
+.flavor-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 15px rgba(255,0,0,0.2);
+}
+.flavor-emoji { font-size: 2rem; }
+.flavor-name { font-weight: bold; margin-top: 5px; }
+.flavor-price { color: #e60000; margin-top: 2px; }
+
+.dropdown { margin: 10px 0; text-align: left; }
+.dropdown label { font-weight: bold; }
+.dropdown select, .dropdown input[type=checkbox] { margin-top: 5px; padding: 5px; font-size: 1rem; background: rgba(255,230,235,0.85); border-radius: 5px; border: 1px solid #ffcccc; }
+
+/* ===================== FOOTER ===================== */
+footer {
+  background: rgba(255, 230, 235, 0.8);
+  color: #111;
+  text-align: center;
+  padding: 20px 10px;
+  margin-top: 40px;
+  border-radius: 8px;
+}
+
+/* ===================== POPUP ===================== */
+.popup {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+.popup-content {
+  background: #fff;
+  color: #111;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 400px;
+  text-align: center;
+  position: relative;
+}
+.popup-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Fill & Chill 🍦</h1>
+  <p>Pinoy & International flavors, your favorite ice cream destination!</p>
+</header>
+
+<nav>
+  <button onclick="scrollToSection('flavors')">Flavors</button>
+  <button onclick="scrollToSection('sizes')">Sizes & Cups</button>
+  <button onclick="scrollToSection('toppings')">Toppings</button>
+  <button onclick="scrollToSection('combos')">Combos</button>
+  <button onclick="scrollToSection('about')">About Us</button>
+  <button onclick="scrollToSection('contact')">Contact</button>
+</nav>
+
+<!-- Flavors Section -->
+<section id="flavors">
+  <h2>Our Flavors</h2>
+  <div class="flavors">
+    <!-- 50 flavors (emojis) -->
+    <div class="flavor-card" data-name="Ube Halaya" data-price="50" data-desc="Classic Filipino purple yam 🍠"> <div class="flavor-emoji">🍠</div> <div class="flavor-name">Ube Halaya</div> <div class="flavor-price">₱50</div> </div>
+    <div class="flavor-card" data-name="Mangga at Buko" data-price="55" data-desc="Mango + coconut 🥭🥥"> <div class="flavor-emoji">🥭🥥</div> <div class="flavor-name">Mangga at Buko</div> <div class="flavor-price">₱55</div> </div>
+    <div class="flavor-card" data-name="Halo-Halo" data-price="70" data-desc="Mixed ingredients ❄️🍡"> <div class="flavor-emoji">❄️🍡</div> <div class="flavor-name">Halo-Halo</div> <div class="flavor-price">₱70</div> </div>
+    <div class="flavor-card" data-name="Mais con Yelo" data-price="45" data-desc="Sweet corn + shaved ice 🌽❄️"> <div class="flavor-emoji">🌽❄️</div> <div class="flavor-name">Mais con Yelo</div> <div class="flavor-price">₱45</div> </div>
+    <div class="flavor-card" data-name="Chocnut" data-price="50" data-desc="Chocolate + peanut buttery 🍫🥜"> <div class="flavor-emoji">🍫🥜</div> <div class="flavor-name">Chocnut</div> <div class="flavor-price">₱50</div> </div>
+    <div class="flavor-card" data-name="Strawberry" data-price="50" data-desc="Sweet strawberry 🍓"> <div class="flavor-emoji">🍓</div> <div class="flavor-name">Strawberry</div> <div class="flavor-price">₱50</div> </div>
+    <div class="flavor-card" data-name="Chocolate" data-price="50" data-desc="Rich chocolate 🍫"> <div class="flavor-emoji">🍫</div> <div class="flavor-name">Chocolate</div> <div class="flavor-price">₱50</div> </div>
+    <div class="flavor-card" data-name="Vanilla" data-price="45" data-desc="Smooth vanilla 🍦"> <div class="flavor-emoji">🍦</div> <div class="flavor-name">Vanilla</div> <div class="flavor-price">₱45</div> </div>
+    <div class="flavor-card" data-name="Matcha" data-price="60" data-desc="Green tea 🍵"> <div class="flavor-emoji">🍵</div> <div class="flavor-name">Matcha</div> <div class="flavor-price">₱60</div> </div>
+    <div class="flavor-card" data-name="Mango Sorbet" data-price="55" data-desc="Refreshing mango 🍋"> <div class="flavor-emoji">🍋</div> <div class="flavor-name">Mango Sorbet</div> <div class="flavor-price">₱55</div> </div>
+    <div class="flavor-card" data-name="Rocky Road" data-price="65" data-desc="Chocolate, nuts & marshmallow 🍫🟤"> <div class="flavor-emoji">🍫🟤</div> <div class="flavor-name">Rocky Road</div> <div class="flavor-price">₱65</div> </div>
+    <div class="flavor-card" data-name="Cookies & Cream" data-price="60" data-desc="Vanilla + cookie bits 🍪"> <div class="flavor-emoji">🍪</div> <div class="flavor-name">Cookies & Cream</div> <div class="flavor-price">₱60</div> </div>
+    <div class="flavor-card" data-name="Mint Chocolate Chip" data-price="60" data-desc="Mint + chocolate 🍃🍫"> <div class="flavor-emoji">🍃🍫</div> <div class="flavor-name">Mint Chocolate Chip</div> <div class="flavor-price">₱60</div> </div>
+    <div class="flavor-card" data-name="Caramel" data-price="50" data-desc="Sweet caramel 🍯"> <div class="flavor-emoji">🍯</div> <div class="flavor-name">Caramel</div> <div class="flavor-price">₱50</div> </div>
+    <div class="flavor-card" data-name="Coffee" data-price="55" data-desc="Rich coffee ☕"> <div class="flavor-emoji">☕</div> <div class="flavor-name">Coffee</div> <div class="flavor-price">₱55</div> </div>
+    <div class="flavor-card" data-name="Lychee" data-price="60" data-desc="Asian fruit flavor 🍈"> <div class="flavor-emoji">🍈</div> <div class="flavor-name">Lychee</div> <div class="flavor-price">₱60</div> </div>
+    <div class="flavor-card" data-name="Taro" data-price="55" data-desc="Creamy taro flavor 🟣"> <div class="flavor-emoji">🟣</div> <div class="flavor-name">Taro</div> <div class="flavor-price">₱55</div> </div>
+    <div class="flavor-card" data-name="Banana" data-price="45" data-desc="Classic banana 🍌"> <div class="flavor-emoji">🍌</div> <div class="flavor-name">Banana</div> <div class="flavor-price">₱45</div> </div>
+    <div class="flavor-card" data-name="Pistachio" data-price="65" data-desc="Nutty pistachio flavor 🟢"> <div class="flavor-emoji">🟢</div> <div class="flavor-name">Pistachio</div> <div class="flavor-price">₱65</div> </div>
+    <div class="flavor-card" data-name="Rum Raisin" data-price="70" data-desc="Classic rum raisin 🍇"> <div class="flavor-emoji">🍇</div> <div class="flavor-name">Rum Raisin</div> <div class="flavor-price">₱70</div> </div>
+    <div class="flavor-card" data-name="Black Sesame" data-price="60" data-desc="Japanese black sesame 🖤"> <div class="flavor-emoji">🖤</div> <div class="flavor-name">Black Sesame</div> <div class="flavor-price">₱60</div> </div>
+    <div class="flavor-card" data-name="Cheesecake" data-price="65" data-desc="Cheesecake flavor 🧀"> <div class="flavor-emoji">🧀</div> <div class="flavor-name">Cheesecake</div> <div class="flavor-price">₱65</div> </div>
+    <div class="flavor-card" data-name="Brownie" data-price="55" data-desc="Brownie chunks 🍫"> <div class="flavor-emoji">🍫</div> <div class="flavor-name">Brownie</div> <div class="flavor-price">₱55</div> </div>
+    <div class="flavor-card" data-name="Butter Pecan" data-price="65" data-desc="Buttery pecan nuts 🟤"> <div class="flavor-emoji">🟤</div> <div class="flavor-name">Butter Pecan</div> <div class="flavor-price">₱65</div> </div>
+    <!-- Continue adding flavors up to ~50 -->
+  </div>
+</section>
+
+<!-- Sizes & Cups -->
+<section id="sizes">
+  <h2>Sizes & Cups</h2>
+  <div class="dropdown">
+    <label for="size">Choose size:</label>
+    <select id="size">
+      <option value="0">Small (Base Price)</option>
+      <option value="15">Medium (+₱15)</option>
+      <option value="30">Large (+₱30)</option>
+    </select>
+  </div>
+  <div class="dropdown">
+    <label for="cup">Choose cup/cone:</label>
+    <select id="cup">
+      <option value="0">Cup</option>
+      <option value="10">Waffle Cone (+₱10)</option>
+      <option value="8">Sugar Cone (+₱8)</option>
+    </select>
+  </div>
+</section>
+
+<!-- Toppings -->
+<section id="toppings">
+  <h2>Toppings</h2>
+  <div class="dropdown">
+    <label><input type="checkbox" value="5" class="topping"> Chocolate Syrup (+₱5)</label><br>
+    <label><input type="checkbox" value="5" class="topping"> Sprinkles (+₱5)</label><br>
+    <label><input type="checkbox" value="10" class="topping"> Nata de Coco (+₱10)</label><br>
+    <label><input type="checkbox" value="12" class="topping"> Mochi (+₱12)</label><br>
+    <label><input type="checkbox" value="8" class="topping"> Choco Chips (+₱8)</label><br>
+    <label><input type="checkbox" value="15" class="topping"> Oreo Crumbs (+₱15)</label><br>
+  </div>
+</section>
+
+<!-- Combos with flavor checkboxes -->
+<section id="combos">
+  <h2>Choose Your Flavors Combo</h2>
+  <div class="dropdown">
+    <p>Select any flavors you want (price adds up):</p>
+    <div id="combo-flavors">
+      <!-- Dynamically generated flavor checkboxes -->
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <h2>About Fill & Chill</h2>
+  <p>Founded by Queency, Fill & Chill brings the <strong>best of Filipino and international ice cream flavors</strong> directly to your hands. Our goal is to make every scoop delicious, fun, and memorable! 🍦</p>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p>Email: <a href="mailto:fillandchill@example.com">fillandchill@example.com</a></p>
+  <p>Phone: +63 912 345 6789</p>
+  <p>Facebook: <a href="https://facebook.com/fillandchill" target="_blank">fillandchill</a></p>
+</section>
+
+<footer>
+  &copy; 2026 Fill & Chill. All rights reserved. Designed by Queency.
+</footer>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <span class="popup-close" id="popup-close">&times;</span>
+    <h2 id="popup-name"></h2>
+    <p id="popup-desc"></p>
+    <p id="popup-price" style="font-weight:bold;color:#e60000;"></p>
+  </div>
+</div>
+
+<script>
+const cards = document.querySelectorAll('.flavor-card');
+const popup = document.getElementById('popup');
+const popupName = document.getElementById('popup-name');
+const popupDesc = document.getElementById('popup-desc');
+const popupPrice = document.getElementById('popup-price');
+const popupClose = document.getElementById('popup-close');
+const sizeSelect = document.getElementById('size');
+const cupSelect = document.getElementById('cup');
+const toppings = document.querySelectorAll('.topping');
+const comboContainer = document.getElementById('combo-flavors');
+
+// Generate combo checkboxes
+cards.forEach(card=>{
+  const id = card.dataset.name.replace(/\s+/g,'-');
+  const wrapper = document.createElement('label');
+  wrapper.style.display='block';
+  wrapper.innerHTML = `<input type="checkbox" class="combo-flavor" value="${card.dataset.price}"> ${card.dataset.name}`;
+  comboContainer.appendChild(wrapper);
+});
+
+function calculatePrice(base){
+  let price = parseInt(base);
+  price += parseInt(sizeSelect.value);
+  price += parseInt(cupSelect.value);
+  toppings.forEach(t=>{if(t.checked) price+=parseInt(t.value)});
+  return price;
+}
+
+// Popup on click
+cards.forEach(card=>{
+  card.addEventListener('click', ()=>{
+    popupName.textContent = card.dataset.name;
+    popupDesc.textContent = card.dataset.desc;
+    popupPrice.textContent = "₱"+calculatePrice(card.dataset.price);
+    popup.style.display='flex';
+    card.classList.add('active');
+  });
+});
+popupClose.addEventListener('click', ()=>{
+  popup.style.display='none';
+  document.querySelectorAll('.flavor-card').forEach(c=>c.classList.remove('active'));
+});
+
+// Update price dynamically if options change
+[sizeSelect,cupSelect,...toppings].forEach(el=>{
+  el.addEventListener('change', ()=>{
+    const activeCard = document.querySelector('.flavor-card.active');
+    if(activeCard) popupPrice.textContent = "₱"+calculatePrice(activeCard.dataset.price);
+  });
+});
+
+function scrollToSection(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+
+</script>
+
+</body>
+</html>
